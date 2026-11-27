@@ -1,17 +1,18 @@
-# Margin for Mac: build, sign, notarize, and publish a release that anyone can download, while this repo stays private.
+# Margin for Mac: build, sign, notarize, and publish a release in this repo.
 #
 # Tag a version that matches apps/desktop/app/package.json and push the tag:
-#   git tag v0.4.0 && git push origin v0.4.0
+#   git tag v1.0.1 && git push origin v1.0.1
 # This builds Margin.app on Apple silicon, signs it with the Developer ID certificate, has Apple notarize the app and
-# the disk image, and creates a release with the same tag in the PUBLIC releases-only repo (vars.RELEASES_REPO, e.g.
-# brandonzalcman/margin-releases). That repo holds only the release files, never source. The website's Download
-# button points at its stable link:
-#   https://github.com/<owner>/margin-releases/releases/latest/download/Margin-mac-arm64.dmg
+# the disk image, and publishes them as this repo's release for the tag, with GitHub's own token for the run. The
+# README's and the website's Download buttons point at the stable link of the latest release:
+#   https://github.com/<owner>/margin/releases/latest/download/Margin-mac-arm64.dmg
+# A tag that already has a release is left alone (the build is skipped), so a release made by hand isn't rebuilt.
 #
 # Running it by hand (Actions → Margin release → Run workflow) builds, signs and notarizes, and attaches the files to
 # the run only. Nothing is published.
 #
-# Secrets (Settings → Secrets and variables → Actions → Secrets). None of them is ever committed.
+# Secrets (Settings → Secrets and variables → Actions → Secrets). None of them is ever committed, and pull requests
+# from forks never see them (this workflow runs only on tags and by hand).
 #   MAC_CERT_P12_BASE64      the "Developer ID Application" certificate and its private key, exported from Keychain
 #                            Access as a .p12, then base64-encoded:  base64 -i margin-devid.p12 | pbcopy
 #   MAC_CERT_PASSWORD        the password set when exporting the .p12
@@ -19,12 +20,9 @@
 #                            Developer), the downloaded AuthKey_XXXX.p8 base64-encoded
 #   APPLE_API_KEY_ID         that key's ID (10 characters)
 #   APPLE_API_ISSUER         the Issuer ID shown above the keys list (a UUID)
-#   RELEASES_TOKEN           a fine-grained personal access token with Contents: read and write on the releases repo
-#                            only (it can't touch this repo's code)
 # Variables (same page → Variables):
-#   RELEASES_REPO            owner/name of the public releases repo, e.g. brandonzalcman/margin-releases
 #   MARGIN_UPDATES           "on" to build the update feed in (latest-mac.yml + app-update.yml), so installed copies
-#                            update themselves from the releases repo; anything else leaves updates off
+#                            update themselves from this repo's releases; anything else leaves updates off
 name: Margin release
 
 on:
@@ -45,7 +43,26 @@ env:
   DMG: apps/desktop/app/dist/Margin-mac-arm64.dmg
 
 jobs:
+  # a pushed tag that already has a release (one published by hand) isn't built again
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.release.outputs.build }}
+    steps:
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ] && gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::$GITHUB_REF_NAME is already released; nothing to build"
+            echo build=false >> "$GITHUB_OUTPUT"
+          else
+            echo build=true >> "$GITHUB_OUTPUT"
+          fi
+
   mac:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     # Xcode 26: the audio helper uses macOS 26's speech APIs
     runs-on: macos-26
     timeout-minutes: 90
@@ -104,21 +121,19 @@ jobs:
           pnpm -C app exec electron-vite build
 
       # Signs every file with the Developer ID (scripts/sign.cjs gives each helper its own entitlements) and has Apple
-      # notarize the app. With MARGIN_UPDATES on, the GitHub feed of the releases repo is built in, so the app finds
-      # its updates there (no token: the repo is public).
+      # notarize the app. With MARGIN_UPDATES on, this repo's GitHub feed is built in, so the app finds its updates in
+      # this repo's releases (no token: the repo is public).
       - name: Package, sign and notarize the app
         env:
           CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
           CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-          RELEASES_REPO: ${{ vars.RELEASES_REPO }}
           UPDATES: ${{ vars.MARGIN_UPDATES }}
         run: |
           feed=()
           if [ "$UPDATES" = on ]; then
-            [ -n "$RELEASES_REPO" ] || { echo "::error::MARGIN_UPDATES is on but RELEASES_REPO isn't set"; exit 1; }
-            feed=(-c.publish.provider=github "-c.publish.owner=${RELEASES_REPO%%/*}" "-c.publish.repo=${RELEASES_REPO##*/}" -c.publish.releaseType=release)
+            feed=(-c.publish.provider=github "-c.publish.owner=${GITHUB_REPOSITORY%%/*}" "-c.publish.repo=${GITHUB_REPOSITORY##*/}" -c.publish.releaseType=release)
           fi
           cd app && pnpm exec electron-builder --mac --arm64 --publish never -c.mac.notarize=true "${feed[@]}"
 
@@ -164,23 +179,22 @@ jobs:
             apps/desktop/app/dist/latest-mac.yml
           if-no-files-found: error
 
-  # Only a pushed tag publishes, and only to the public releases repo. A run by hand never publishes.
+  # Only a pushed tag publishes, as this repo's release for the tag. A run by hand never publishes.
   publish:
     needs: mac
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: margin-mac
           path: files
-      - name: Publish to the releases repo
+      - name: Publish the release
         env:
-          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-          RELEASES_REPO: ${{ vars.RELEASES_REPO }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          [ -n "$GH_TOKEN" ] || { echo "::error::RELEASES_TOKEN is missing"; exit 1; }
-          [ -n "$RELEASES_REPO" ] || { echo "::error::RELEASES_REPO is not set"; exit 1; }
           ls -la files
           [ -f files/Margin-mac-arm64.dmg ] || { echo "::error::the disk image is missing"; exit 1; }
           version="${GITHUB_REF_NAME#v}"
@@ -189,5 +203,4 @@ jobs:
 
           Download **Margin-mac-arm64.dmg**, open it, and drag Margin to Applications. It's signed and notarized by Apple.
           EOF
-          # the tag is made on the releases repo's default branch (it needs one commit, e.g. its README)
-          gh release create "$GITHUB_REF_NAME" files/* --repo "$RELEASES_REPO" --title "Margin $version" --notes-file notes.md --latest
+          gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Margin $version" --notes-file notes.md --latest

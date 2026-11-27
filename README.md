@@ -10,11 +10,11 @@ Margin listens to the call while you jot down what matters. When it ends, it fil
 The audio, the transcript and the note never leave your devices.</p>
 
 <p align="center">
-  <a href="https://github.com/brandonzalcman/margin-releases/releases/latest/download/Margin-mac-arm64.dmg"><img alt="Download for Mac" src="https://img.shields.io/badge/Download_for_Mac-0F1115?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/brandonzalcman/margin/releases/latest/download/Margin-mac-arm64.dmg"><img alt="Download for Mac" src="https://img.shields.io/badge/Download_for_Mac-0F1115?style=for-the-badge&logo=apple&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/brandonzalcman/margin-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/brandonzalcman/margin-releases?label=release&color=F97316"></a>
+  <a href="https://github.com/brandonzalcman/margin/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/brandonzalcman/margin?label=release&color=F97316"></a>
   <img alt="macOS 14.4 or later, Apple silicon" src="https://img.shields.io/badge/macOS-14.4%2B_·_Apple_silicon-0F1115">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0F1115"></a>
 </p>
@@ -102,7 +102,7 @@ week of client calls, site walks and hybrid meetings needs.
 
 ## Install
 
-1. Download [**Margin-mac-arm64.dmg**](https://github.com/brandonzalcman/margin-releases/releases/latest/download/Margin-mac-arm64.dmg). It's signed and notarized by Apple.
+1. Download [**Margin-mac-arm64.dmg**](https://github.com/brandonzalcman/margin/releases/latest/download/Margin-mac-arm64.dmg). It's signed and notarized by Apple.
 2. Open it and drag Margin to Applications.
 3. The first time it runs, Margin asks for the microphone and for system audio recording, which is how it hears the call.
    Dictation also needs Accessibility, so it can type into other apps.

@@ -28,21 +28,20 @@ described for screen readers in a caption.
 
 ## The Download button
 
-It points at `VITE_DOWNLOAD_URL` when that's set at build time, otherwise at the latest release of the public
-releases repo (`src/config.ts`):
+It points at `VITE_DOWNLOAD_URL` when that's set at build time, otherwise at the latest release of the Margin
+repo (`src/config.ts`):
 
 ```
-https://github.com/brandonzalcman/margin-releases/releases/latest/download/Margin-mac-arm64.dmg
+https://github.com/brandonzalcman/margin/releases/latest/download/Margin-mac-arm64.dmg
 ```
 
-That link always gives the newest `.dmg`, and the source repo stays private. The release workflow
-(`.github/workflows/margin-release.yml`) is what publishes there.
+That link always gives the newest `.dmg`. The release workflow (`.github/workflows/margin-release.yml`) publishes a
+release there when a version tag is pushed.
 
 ## Hosting
 
-Any static host works: build command `pnpm build`, root directory `apps/web`, output `dist`. Vercel and Cloudflare
-Pages can both build from a private GitHub repo on their free plans. (GitHub Pages from a private repo needs a paid
-GitHub plan.)
+Any static host works: build command `pnpm build`, root directory `apps/web`, output `dist`. Vercel, Cloudflare
+Pages and GitHub Pages can all build it from this public repo on their free plans.
 
 ## Licences
 
