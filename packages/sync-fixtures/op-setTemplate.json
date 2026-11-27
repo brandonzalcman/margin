@@ -1,0 +1,9 @@
+{
+  "kind": "setTemplate",
+  "meetingId": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+  "template": {
+    "id": "incident-debrief",
+    "name": "Incident debrief",
+    "instruction": "This was a debrief about an incident. Use these sections: \"## What happened\", \"## Response\", \"## Cause\" and \"## Follow-up actions\"."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "manifestVersion": 3,
+  "name": "Margin",
+  "namespace": "Margin",
+  "files": [
+    "assets/Logos/README.md",
+    "components/ActionItem/README.md",
+    "components/Button/README.md",
+    "components/NoteLine/README.md",
+    "components/RecordingPill/README.md",
+    "components/TranscriptTurn/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "ActionItem",
+      "group": "Notes",
+      "summary": "A checkable action pulled from a note, with owner, due date and agent status."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Three kinds, 44 px tall: primary (ink fill) for the one thing a screen is for, secondary (outline) for everything else, and record (signal fill, on-signal text…"
+    },
+    {
+      "name": "NoteLine",
+      "group": "Notes",
+      "summary": "A line of note text: your words in ink (mg-note-you), the AI's in ink-ai (mg-note-ai)."
+    },
+    {
+      "name": "RecordingPill",
+      "group": "Capture",
+      "summary": "The live indicator shown whenever Margin is listening: the mark's three bars, animated, plus a state word and a mono timer."
+    },
+    {
+      "name": "TranscriptTurn",
+      "group": "Capture",
+      "summary": "One turn of a transcript."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "order": [
+        "margin-icon-dark.svg",
+        "margin-icon-light.svg",
+        "margin-icon-signal.svg",
+        "margin-icon-small.svg",
+        "margin-glyph-mono.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/margin-icon-dark.svg",
+          "id": "77bf29f16a004982289df59c42337e08"
+        },
+        {
+          "path": "assets/Logos/margin-icon-light.svg",
+          "id": "cf113dd86c59af047b6823f4f0a2f323"
+        },
+        {
+          "path": "assets/Logos/margin-icon-signal.svg",
+          "id": "5cf589c5e09b1d23efd1a574e14d551f"
+        },
+        {
+          "path": "assets/Logos/margin-icon-small.svg",
+          "id": "7df3a241f64cb1156558cd5d4d675364"
+        },
+        {
+          "path": "assets/Logos/margin-glyph-mono.svg",
+          "id": "d2c17816605e9b6daf3fc12563c65715"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/margin-glyph-mono.svg": {
+        "store": "blob",
+        "id": "d2c17816605e9b6daf3fc12563c65715",
+        "bytes": 8062,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/margin-icon-dark.svg": {
+        "store": "blob",
+        "id": "77bf29f16a004982289df59c42337e08",
+        "bytes": 8211,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/margin-icon-light.svg": {
+        "store": "blob",
+        "id": "cf113dd86c59af047b6823f4f0a2f323",
+        "bytes": 8265,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/margin-icon-signal.svg": {
+        "store": "blob",
+        "id": "5cf589c5e09b1d23efd1a574e14d551f",
+        "bytes": 8211,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/margin-icon-small.svg": {
+        "store": "blob",
+        "id": "7df3a241f64cb1156558cd5d4d675364",
+        "bytes": 8198,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 40947
+  }
+}

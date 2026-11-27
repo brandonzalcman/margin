@@ -1,0 +1,10 @@
+{
+  "entity": "notes",
+  "id": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+  "record": {
+    "meetingId": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+    "mine": "- call Ada back\n- send quote",
+    "summary": "## Actions\n- Fix bay four lock",
+    "mineHash": "4abe40fabb0e0c15876b6001a3f1e177668e651fb78b2c72395a8a1a97b181bc"
+  }
+}

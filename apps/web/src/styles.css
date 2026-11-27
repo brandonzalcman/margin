@@ -1,0 +1,514 @@
+/* Margin's landing page. Colours, type and radii come from the design system (design/tokens.css); nothing here adds a
+   colour. The page is laid out like a Margin note: the text in the column, Margin's remarks in the margin to its left,
+   behind a hairline rule. Orange appears only where something is listening (the mark and the clips). */
+@import '../../../design/tokens.css';
+
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/Manrope.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --gutter: 210px;
+  --col-gap: 56px;
+  --side: 32px;
+  --max: 1180px;
+  --rule-x: calc(var(--side) + var(--gutter) + var(--col-gap) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface);
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-body);
+  font-size: 17px;
+  line-height: 27px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius-md);
+  z-index: 10;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* the wordmark: lowercase Manrope ExtraBold, the i's dot an orange pill */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+}
+.wordmark-i {
+  position: relative;
+  display: inline-block;
+}
+.wordmark-dot {
+  position: absolute;
+  left: 50%;
+  top: 0.02em;
+  width: 0.16em;
+  height: 0.25em;
+  translate: -50% 0;
+  border-radius: var(--radius-pill);
+  background: var(--signal);
+}
+.wordmark-small {
+  font-size: 20px;
+}
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  text-decoration: none;
+  font-size: 26px;
+}
+.lockup-icon {
+  width: 1.1em;
+  height: 1.1em;
+  display: block;
+}
+
+/* buttons: the design system's primary button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font: var(--text-callout);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--surface));
+}
+.btn-big {
+  height: 52px;
+  padding: 0 22px;
+  font-size: 17px;
+}
+
+/* header */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent;
+}
+.top-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--side);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* the note layout: margin | column, with the rule between them */
+.page {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rule-x);
+  width: 1px;
+  background: var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  padding: 0 var(--side);
+}
+.row > .main,
+.row > .wide {
+  grid-column: 2;
+  min-width: 0;
+}
+.aside {
+  grid-column: 1;
+  margin: 0;
+  padding-top: 12px;
+  color: var(--ink-ai);
+  font: var(--text-body);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: right;
+}
+
+.section {
+  padding-top: 120px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+}
+h1 {
+  font-weight: 800;
+  font-size: clamp(44px, 6.4vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  max-width: 12.5ch;
+  text-wrap: balance;
+}
+h2 {
+  font-weight: 800;
+  font-size: clamp(32px, 3.8vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+h3 {
+  font: var(--text-title-2);
+  letter-spacing: -0.02em;
+}
+
+.body,
+.lede {
+  max-width: 60ch;
+  margin: 20px 0 0;
+  color: var(--ink);
+}
+.lede {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.55;
+  color: var(--ink-ai);
+  margin-top: 28px;
+}
+
+/* the hero */
+.hero {
+  padding-top: 88px;
+}
+.hero .aside {
+  padding-top: 22px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 34px;
+}
+.req {
+  font: var(--text-caption);
+  color: var(--ink-muted);
+}
+.hero .wide {
+  margin-top: 56px;
+}
+
+/* the one moment on load: the AI's sentence writes itself in after the headline */
+@media (prefers-reduced-motion: no-preference) {
+  .lede .word {
+    opacity: 0;
+    animation: write-in 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-aside {
+    opacity: 0;
+    animation: write-in 600ms cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+  }
+}
+@keyframes write-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* clips */
+.clip {
+  margin: 44px 0 0;
+}
+.hero .clip {
+  margin-top: 0;
+}
+.clip-stage {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.clip-caption {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.clip-toggle {
+  font: var(--text-caption);
+  color: var(--ink-muted);
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.clip-toggle:hover {
+  color: var(--ink);
+}
+
+/* private: three plain facts */
+.facts {
+  margin: 36px 0 0;
+  max-width: 720px;
+  border-top: 1px solid var(--line);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font: var(--text-callout);
+  font-size: 16px;
+  line-height: 26px;
+}
+.facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* in every note */
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 56px;
+  margin-top: 40px;
+}
+.more-item p {
+  margin: 10px 0 0;
+  max-width: 44ch;
+}
+.sample {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+.chip {
+  display: inline-block;
+  font: var(--text-label);
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.chip-caps {
+  text-transform: uppercase;
+}
+.sample-action {
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.check {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink-muted);
+}
+.action-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.action-text {
+  font: var(--text-body);
+  color: var(--ink-ai);
+}
+.action-meta {
+  font: var(--text-caption);
+  color: var(--ink-muted);
+}
+.sample-file {
+  justify-content: space-between;
+}
+.file-name {
+  font: var(--text-body);
+  color: var(--ink);
+}
+.sample-code code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* the last word */
+.closing {
+  padding-top: 140px;
+  padding-bottom: 120px;
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+}
+.foot-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 28px var(--side) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.foot p {
+  margin: 0;
+  font: var(--text-caption);
+  color: var(--ink-muted);
+}
+
+/* a narrower window: the margin gets slimmer */
+@media (max-width: 980px) {
+  :root {
+    --gutter: 150px;
+    --col-gap: 36px;
+    --side: 24px;
+  }
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* a phone: no margin column. Margin's remark sits under the heading, set off by a short rule */
+@media (max-width: 640px) {
+  :root {
+    --side: 16px;
+  }
+  body {
+    font-size: 16px;
+    line-height: 25px;
+  }
+  .page::before {
+    display: none;
+  }
+  /* the column's own parts and the remark share one flow: heading, remark, then the rest */
+  .row {
+    display: flex;
+    flex-direction: column;
+  }
+  .row > .main {
+    display: contents;
+  }
+  .row h1,
+  .row h2 {
+    order: -2;
+  }
+  .aside {
+    order: -1;
+    text-align: left;
+    padding: 0 0 0 12px;
+    margin-top: 16px;
+    border-left: 2px solid var(--line);
+    font-size: 15px;
+  }
+  .hero .aside {
+    padding-top: 0;
+  }
+  .hero {
+    padding-top: 48px;
+  }
+  .hero .wide {
+    margin-top: 32px;
+  }
+  .section {
+    padding-top: 80px;
+  }
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .clip-stage {
+    border-radius: var(--radius-md);
+  }
+  .top-inner .btn {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .lockup {
+    font-size: 22px;
+  }
+  .closing {
+    padding-top: 96px;
+    padding-bottom: 80px;
+  }
+}

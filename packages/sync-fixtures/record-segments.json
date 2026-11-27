@@ -1,0 +1,16 @@
+{
+  "entity": "segments",
+  "id": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+  "record": {
+    "meetingId": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+    "oneMic": true,
+    "segments": [
+      {
+        "startMs": 0,
+        "endMs": 2400,
+        "speaker": null,
+        "text": "Okay, starting at the north gate."
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Margin: meeting notes, written on your Mac</title>
+    <meta name="description" content="Margin writes notes from your meetings on your Mac. Apple's on-device speech and a local model: the audio, transcript and notes never leave it." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/brand/margin-icon-dark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      // design/tokens.css switches theme with data-theme; follow the system's light or dark setting
+      ;(function () {
+        var m = window.matchMedia('(prefers-color-scheme: dark)')
+        var set = function () { document.documentElement.dataset.theme = m.matches ? 'dark' : 'light' }
+        set()
+        m.addEventListener('change', set)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

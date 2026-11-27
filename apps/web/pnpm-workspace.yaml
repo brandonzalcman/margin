@@ -1,0 +1,4 @@
+# apps/web is its own small project (the landing page), apart from apps/desktop's workspace
+packages: []
+allowBuilds:
+  esbuild: true

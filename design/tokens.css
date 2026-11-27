@@ -1,0 +1,126 @@
+/* Margin — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #ffffff; /* App and page background; the note canvas. */
+  --surface-raised: #f4f5f7; /* Cards, sidebars, sheets, the transcript panel. */
+  --line: #e3e5e8; /* Hairlines, dividers, control borders on surface. Decorative, not text. */
+  --ink: #0f1115; /* YOUR words. Body text, headings and anything the user typed. Passes 4.5:1 on surface and surface-raised in both themes. */
+  --ink-ai: #6b7280; /* The AI's words in a note (enhanced lines, summaries, filled-in detail). The Granola convention: you in ink, AI in grey. Passes 4.5:1 on surface and surface-raised in both themes. */
+  --ink-muted: #5f6670; /* Metadata: timestamps, attendee lists, captions. Never for note content (use ink-ai for AI text). */
+  --brand-ink: #0f1115; /* The app-icon tile and brand blocks. Lifted slightly in dark so it doesn't vanish into surface. */
+  --on-brand: #ffffff; /* Text and the mark's lines on brand-ink. */
+  --signal: #f97316; /* Brand orange = live audio. The mark's sound bars, the record button, the recording pill. Fill only: never as text on surface (fails contrast). */
+  --on-signal: #0f1115; /* Text and icons on a signal fill (7:1). Never white on orange. */
+  --signal-text: #c2410c; /* Orange text on surface when it must be orange: a 'Recording' label, a live timer. Passes 4.5:1 on surface in both themes. */
+  --signal-soft: #fff1e6; /* Tinted background behind recording state and live-transcript highlights. */
+  --positive: #15803d; /* Done / synced / PR merged. Text or icon on surface. */
+  --critical: #b91c1c; /* Errors and destructive actions only. Kept clear of signal: they differ in lightness too. */
+  --focus-ring: var(--signal-text); /* Keyboard focus ring: 2px offset, 2px solid. */
+  --shadow-sheet: 0 8px 24px rgba(15,17,21,0.12); /* Floating sheets and the desktop recording widget. Nothing else gets a shadow. */
+}
+[data-theme="dark"] {
+  --surface: #0f1115;
+  --surface-raised: #181b21;
+  --line: #2a2e36;
+  --ink: #f2f3f5;
+  --ink-ai: #9aa1ac;
+  --ink-muted: #b4bac4;
+  --brand-ink: #23272f;
+  --on-brand: #ffffff;
+  --signal: #fb8a3c;
+  --on-signal: #0f1115;
+  --signal-text: #fb923c;
+  --signal-soft: #3a2213;
+  --positive: #4ade80;
+  --critical: #f87171;
+  --focus-ring: var(--signal-text);
+  --shadow-sheet: 0 8px 24px rgba(0,0,0,0.5);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap inside chips. */
+  --space-2: 8px; /* Tight stacks: meta lines, chip padding. */
+  --space-3: 12px; /* Row padding, gaps between buttons. */
+  --space-4: 16px; /* Card padding; iOS screen side margin. */
+  --space-6: 24px; /* Between note sections. */
+  --space-8: 32px; /* Desktop page margins. */
+  --space-12: 48px; /* Top of a note, above the title. */
+  --radius-sm: 6px; /* Chips, checkboxes, small fields. */
+  --radius-md: 10px; /* Buttons, inputs, list cells. */
+  --radius-lg: 16px; /* Cards, sheets, brand blocks. */
+  --radius-pill: 999px; /* The recording pill and the mark's bars and lines. */
+  --radius-icon: 22.4%; /* App-icon tile (Apple squircle approximation). Only for the icon. */
+  --font-display: Manrope, 'SF Pro Display', system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+  --text-wordmark: 800 64px/1 var(--font-display); /* The wordmark only. Lowercase, Manrope ExtraBold; the i's dot is an orange sound bar (see README, Logo). */
+  --text-title-1: 800 34px/40px var(--font-display); /* Note title at the top of a note. iOS Large Title equivalent. */
+  --text-title-2: 700 22px/28px var(--font-display); /* Section headings inside a note and screen titles. */
+  --text-note: 400 17px/26px var(--font-ui); /* Note body. Colour ink for your words, ink-ai for the AI's. Same size and weight for both: colour alone tells them apart. */
+  --text-body: 400 15px/22px var(--font-ui); /* UI copy, settings, list rows on desktop. */
+  --text-callout: 600 15px/20px var(--font-ui); /* Buttons and emphasised row titles. */
+  --text-caption: 500 13px/18px var(--font-ui); /* Metadata in ink-muted. */
+  --text-label: 600 12px/16px var(--font-ui); /* Status chips and section eyebrows. Uppercase allowed here only. */
+  --text-timestamp: 500 12px/16px var(--font-mono); /* Transcript timestamps and the live timer. */
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.title-1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.title-2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.note {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.callout {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.timestamp {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

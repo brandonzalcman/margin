@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap");
+
+body { margin: 0; font-family: var(--font-ui); background: var(--surface); color: var(--ink); }
+.mg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }
+.mg-stack { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+
+/* Button */
+.mg-btn { font: inherit; font-size: 15px; font-weight: 600; line-height: 20px; height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); }
+.mg-btn-primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.mg-btn-record { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.mg-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.mg-btn-dot { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--on-signal); }
+
+/* RecordingPill */
+.mg-pill { display: inline-flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 var(--space-3) 0 var(--space-3); border-radius: var(--radius-pill); background: var(--signal-soft); color: var(--signal-text); font-size: 13px; font-weight: 600; }
+.mg-pill-bars { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+.mg-pill-bars span { width: 3px; border-radius: var(--radius-pill); background: var(--signal); animation: mg-bar 0.9s ease-in-out infinite; }
+.mg-pill-bars span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.mg-pill-bars span:nth-child(2) { height: 16px; animation-delay: .15s; }
+.mg-pill-bars span:nth-child(3) { height: 8px; animation-delay: .3s; }
+.mg-pill-time { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.mg-pill-paused { background: var(--surface-raised); color: var(--ink-muted); }
+.mg-pill-paused .mg-pill-bars span { background: var(--ink-muted); animation: none; }
+@keyframes mg-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.4); } }
+@media (prefers-reduced-motion: reduce) { .mg-pill-bars span { animation: none; } }
+
+/* NoteLine */
+.mg-note { font-family: var(--font-ui); font-size: 17px; line-height: 26px; margin: 0; }
+.mg-note-you { color: var(--ink); }
+.mg-note-ai { color: var(--ink-ai); }
+.mg-note-title { font-family: var(--font-display); font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 var(--space-2); color: var(--ink); }
+.mg-note-meta { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-muted); margin: 0 0 var(--space-4); }
+
+/* ActionItem */
+.mg-action { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+.mg-action input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--ink); }
+.mg-action-body { flex: 1; min-width: 0; }
+.mg-action-text { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); }
+.mg-action-meta { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.mg-chip { display: inline-block; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; padding: 2px var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap; }
+.mg-chip-pr { color: var(--ink); border-color: var(--ink); }
+.mg-chip-done { color: var(--positive); border-color: var(--positive); }
+.mg-action-done .mg-action-text { color: var(--ink-muted); text-decoration: line-through; }
+
+/* TranscriptTurn */
+.mg-turn { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) var(--space-4); }
+.mg-turn-who { font-size: 13px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.mg-turn-them .mg-turn-who { color: var(--ink-muted); }
+.mg-turn-text { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); }
+.mg-turn-time { display: block; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.mg-turn-live { background: var(--signal-soft); border-radius: var(--radius-md); }

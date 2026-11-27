@@ -1,0 +1,23 @@
+{
+  "meetingId": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+  "actions": [
+    {
+      "id": "3f1c2b4a-5d6e-4f70-8a9b-0c1d2e3f4a5b",
+      "meetingId": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+      "type": "bug",
+      "title": "Replace the bay four padlock",
+      "detail": "It is snapped; needed by Friday.",
+      "quote": "the padlock on bay four is snapped",
+      "atMs": 64000,
+      "owner": null,
+      "priority": "high",
+      "repo": null,
+      "status": "in_pr",
+      "prUrl": "https://github.com/acme/patrol/pull/12",
+      "statusNote": null,
+      "source": "extracted",
+      "createdAt": 1764037000000,
+      "updatedAt": 1764037100000
+    }
+  ]
+}

@@ -1,233 +1,71 @@
-<p align="center"><a href="https://yogurt.so?utm_source=github&utm_medium=readme&utm_campaign=yogurt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Yogurt. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
+# Margin
 
-<div align="center"><strong>Yogurt</strong></div>
-<div align="center">Private AI meeting notes, with no bot in your call.<br />A free, open-source alternative to Granola, Otter and Fireflies.</div>
-<br />
-<div align="center">
-<a href="https://yogurt.so?utm_source=github&utm_medium=readme&utm_campaign=yogurt">Website</a>
-<span> · </span>
-<a href="https://github.com/FrigadeHQ/yogurt">GitHub</a>
-</div>
+A Granola-style meeting note taker for Mac and iPhone. Recording, transcription and notes all happen on your own
+devices, and the two sync through your iCloud Drive.
 
-## Introduction
+| Path | What |
+| --- | --- |
+| `apps/desktop` | The Mac/Windows/Linux app: a fork of [Yogurt](https://github.com/FrigadeHQ/yogurt) (MIT), kept as a git subtree |
+| `apps/web` | The website: the landing page and its product clips (Vite, React, Remotion) |
+| `apps/ios` | The iPhone app (SwiftUI, SwiftData, iOS 26+), with `MarginKit` holding the sync format |
+| `packages/sync-fixtures` | Example sync files that both the desktop and iOS tests decode |
+| `docs/icloud-sync.md` | How the iPhone and Mac sync through iCloud Drive |
+| `docs/hybrid-meetings.md` | How voices in the room are told apart from people on the call |
 
-Yogurt records your microphone and call audio, then transcribes and summarizes on your Mac, Windows or Linux computer. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
+## Keeping close to Yogurt
 
-## Why
+Margin changes Yogurt as little as possible. New desktop code goes in `apps/desktop/app/src/main/margin/`, plus one
+hunk in `src/main/index.ts`, three exported validators in `companion/handlers.ts`, and a `template` input on
+`notes/enhance.ts` (passed through `notes/index.ts`). To pull upstream:
 
-Our conversations should be our own business. Good notes shouldn't need third-party servers or an account. That's why we built Yogurt to record, transcribe and summarize on your computer. It goes online only to download models and check for updates.
-
-## Download
-
-Yogurt is free for [Mac](https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-mac-arm64.dmg), [Windows](https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe) and [Linux](https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-linux-x86_64-setup.AppImage).
-
-On a Mac you can also use [Homebrew](https://brew.sh).
-
-```sh
-brew install --cask frigadehq/yogurt/yogurt
+```bash
+git subtree pull --prefix apps/desktop yogurt-upstream main --squash
 ```
 
-## What it does
+## Desktop
 
-- **Live transcripts.** Yogurt records calls and turns speech into text as you talk.
-- **Meeting summaries.** Yogurt writes up the conversation and any notes you add.
-- **Private by default.** Your audio, transcripts and AI processing stay on your computer.
-- **Free and open source.** You can use Yogurt without an account.
-- **Who said what.** Yogurt names speakers from Zoom, Teams and Meet on Mac, Windows and Linux.
-- **Languages.** Multi-language mode transcribes 99 languages, follows each side of the call in its own language, and keeps up when someone switches languages mid-meeting.
-- **Recording reminders.** Yogurt offers to record when a supported call starts.
-- **Answers with sources.** Yogurt answers questions across meetings and links to the source.
-- **Folders and search.** You can find meetings by folder, title, notes or transcript.
-- **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
-- **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
-- **Automatic stop.** By default, Yogurt stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
+```bash
+cd apps/desktop && pnpm install && pnpm dev
+```
 
-## Watch the demo
+```bash
+cd apps/desktop/app && npx vitest run test/marginIcloud.test.ts
+```
 
-https://github.com/user-attachments/assets/da16b894-beb1-491a-89e1-fd10666dc9b8
+iCloud sync turns on by itself once `~/Library/Mobile Documents/iCloud~app~margin/Documents` exists, which happens
+after the iPhone app has run with iCloud on. Set `MARGIN_ICLOUD=0` to turn it off.
 
-## How it works
+## iPhone
 
-1. **Record.** Start recording your microphone and call audio; you can add your own notes.
-2. **Transcribe.** Yogurt uses whisper.cpp and, on supported Macs, Apple SpeechAnalyzer.
-3. **Summarize and ask.** A local open-weight model runs through llama.cpp.
+Open `apps/ios/Margin.xcodeproj`. For iCloud sync, set your development team on the Margin target and add the
+`iCloud.app.margin` container under Signing & Capabilities → iCloud (iCloud Documents). Without a team, the app runs
+with sync off.
 
-Meeting data stays local; Yogurt goes online for model downloads and update checks.
+```bash
+cd apps/ios/MarginKit && swift test
+```
 
-<details><summary>Where your meetings, recordings, settings and models are stored</summary>
+On-device transcription (SpeechAnalyzer) needs a real device. In the simulator, a recording is marked "Needs the
+Mac", and the Mac transcribes it with whisper once it syncs. Notes and Ask (Foundation Models) need Apple Intelligence.
 
-- Mac uses `~/Library/Application Support/Yogurt`.
-- Windows uses `%APPDATA%\Yogurt`.
-- Linux uses `~/.config/Yogurt`, or `$XDG_CONFIG_HOME/Yogurt` if set.
+What the iPhone app does:
 
-</details>
+- **Note types:** Meeting, Client call, Site walk, 1:1, Incident debrief, Standup and Interview, plus the voice notes
+  Brain dump, Journal and Project note. Tap Record for a meeting, or hold it to pick a type. The notes prompt is ported
+  from Yogurt (`MarginKit/Prompts.swift`). A template is added on top of it as an instruction, the way Yogurt's
+  "rewrite with an instruction" works. Changing a note's type and tapping Rewrite notes writes it again.
+- **Ask:** questions across every note, answered on the iPhone with numbered sources, using Yogurt's Ask prompt and
+  BM25 retrieval (`MarginKit/Ask.swift`). Without Apple Intelligence, it shows the parts of your notes that match.
+- **Retention:** recordings can be deleted once the Mac has them, once transcribed, after 30 days, or never. Audio
+  the Mac still needs is never deleted.
+- **Quick start:** "Start Recording" and "Record Voice Note" App Shortcuts (Siri, Spotlight, the Action Button), a
+  Control Center / Lock Screen control, and a Live Activity with Pause, Resume and Stop on the Lock Screen and in the
+  Dynamic Island.
 
-## FAQ
+`scripts/gen_project.py` rewrites the Xcode project. Source folders are synchronized groups, so a new Swift file
+doesn't need it.
 
-<details><summary><strong>What kind of computer do I need?</strong></summary>
+## Licence
 
-<br>
-
-> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. If your computer is too slow, Yogurt tells you during setup. On Windows and Linux, you connect your calendar with a private calendar link.
-
-</details>
-
-<details><summary><strong>Does Yogurt join my meetings?</strong></summary>
-
-<br>
-
-> No. Yogurt records your microphone and the sound playing on your computer. No bot joins the call, so let the other people on the call know you’re recording.
-
-</details>
-
-<details><summary><strong>Are recordings saved?</strong></summary>
-
-<br>
-
-> Audio is saved by default, and you can turn this off for future meetings in Settings.
-
-</details>
-
-<details><summary><strong>Is Yogurt free?</strong></summary>
-
-<br>
-
-> Yes. Yogurt is free and open source under the MIT license. No account is needed.
-
-</details>
-
-<details><summary><strong>Does Yogurt work offline?</strong></summary>
-
-<br>
-
-> Yes. After a one-time download of the AI models, transcription and summaries run locally on your computer.
-
-</details>
-
-<details><summary><strong>Does Yogurt train AI on my meetings? Can anyone at Yogurt read them?</strong></summary>
-
-<br>
-
-> No. Your recordings, transcripts and notes stay on your computer, and Yogurt has no server that receives them, so nobody at Yogurt can read them. The AI models run on your computer and don't learn from your meetings. Yogurt only goes online to download its models, check for updates and, if you add one, read your calendar link.
-
-</details>
-
-<details><summary><strong>Is Yogurt safe for confidential meetings?</strong></summary>
-
-<br>
-
-> Yogurt keeps everything on your computer: audio, transcripts and notes are never uploaded, and transcription and summaries run offline. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Yogurt is open source, so anyone can check what it does. Follow your own rules on getting consent to record.
-
-</details>
-
-<details><summary><strong>How much memory do I need?</strong></summary>
-
-<br>
-
-> At least 8 GB. Yogurt checks your computer during setup and picks the best transcription and notes models it can run well. With 16 GB or more, Yogurt can usually run a larger notes model that writes better notes.
-
-</details>
-
-<details><summary><strong>Can I turn an existing recording into notes?</strong></summary>
-
-<br>
-
-> Yes. Use **Upload a file** to add an MP3, M4A or WAV recording. Yogurt transcribes it on your computer and writes notes, the same as for a live meeting.
-
-</details>
-
-<details><summary><strong>Can I ask questions across all my meetings?</strong></summary>
-
-<br>
-
-> Yes. Use **Ask** to ask about one meeting, a folder, or all your meetings at once, for example "what did we decide about pricing?". Answers point to the meetings they came from, and everything runs on your computer.
-
-</details>
-
-<details><summary><strong>How accurate is it compared to cloud transcription?</strong></summary>
-
-<br>
-
-> Yogurt uses Whisper large-v3-turbo on computers that can run it, the same family of models many cloud services use, so English accuracy is close to cloud transcription. Smaller computers get a smaller Whisper model, which is faster but makes more mistakes, especially outside English. You can add names and words to a custom vocabulary so they're spelled right.
-
-</details>
-
-<details><summary><strong>How much does setup download?</strong></summary>
-
-<br>
-
-> It depends on your computer. Yogurt sets up transcription first, then downloads the notes models selected for your computer. Recording works once setup finishes, and notes and questions work offline once the notes model is in.
-
-</details>
-
-<details><summary><strong>How do I connect my assistant app?</strong></summary>
-
-<br>
-
-> In **Settings → AI apps**, turn on access, copy the helper command, and add it as a local MCP server in your assistant app. Access is off by default. The app can read your meetings (including their calendar details: the event, and attendees' names and emails), notes and transcripts, but cannot change them. It may send what it reads to its own online model. Turn access off in Yogurt to stop further reads.
-
-</details>
-
-<details><summary><strong>Can other apps read my notes through MCP?</strong></summary>
-
-<br>
-
-> Access is off until you enable it in **Settings → AI apps**. Apps get read-only access to meetings (with their calendar event and attendees' names and emails), notes and transcripts. Mac and Linux use a socket in your profile folder with `0600` permissions, so only your user account can open it. Windows uses a named pipe with a new random name each launch, stored only in your profile folder. There is no per-app token, so any app running under your account can read while access is on. Settings shows connected apps by their self-reported names.
-
-</details>
-
-<details><summary><strong>Which AI models does Yogurt use?</strong></summary>
-
-<br>
-
-> Transcription uses Whisper through whisper.cpp, with large-v3-turbo or a smaller model depending on your computer. On supported Macs, Apple SpeechAnalyzer supplies live words while Whisper produces the saved transcript. Summaries and answers use a local open-weight model from the Gemma 4, gpt-oss or Qwen3 families, chosen for your hardware and run through llama.cpp. The app uses Electron and needs no account.
-
-</details>
-
-<details><summary><strong>Which languages does Yogurt support?</strong></summary>
-
-<br>
-
-> Pick **Multi-language** in **Settings → Language → Spoken language** to transcribe 99 languages. You can also switch from the **English** menu in a note’s footer before or during recording. English only is the default, and it’s the fastest and most accurate choice for English meetings.
->
-> In Multi-language mode, you and the other side of the call can each speak your own language, and Yogurt follows along when someone switches languages mid-meeting. Summaries follow the meeting’s main language, or the one you pick in **Settings → Summary language**. Answers in Ask follow your question’s language. Settings also offers 32 app languages.
-
-</details>
-
-<details><summary><strong>Which call apps does Yogurt work with?</strong></summary>
-
-<br>
-
-> You can record calls in any app because Yogurt captures your microphone and system audio. Call detection covers Zoom, Teams and Meet. On Mac, Yogurt can also read their speaker names with Accessibility permission, when the call app shows who is speaking.
-
-</details>
-
-<details><summary><strong>How does Yogurt know a call has started?</strong></summary>
-
-<br>
-
-> It checks which apps are using your microphone. For browser calls, it also checks the tab title or a nearby calendar event with a call link. This triggers an offer to record; recording starts only when you choose to.
-
-</details>
-
-<details><summary><strong>How do I connect my calendar?</strong></summary>
-
-<br>
-
-> On Mac, allow Calendar access in Settings. Yogurt reads the calendars already on your computer and lets you choose which ones to show. You do not sign into a calendar account in Yogurt.
-
-</details>
-
-## Support
-
-- [Help](docs/README.md)
-- [Discord](https://yogurt.so/discord)
-- [Report a bug](https://github.com/FrigadeHQ/yogurt/issues)
-
-## Development
-
-- [Build and run locally](docs/building.md)
-
----
-
-Made by [Frigade](https://frigade.com?utm_source=github&utm_medium=readme&utm_campaign=yogurt), [MIT license](LICENSE).
+Margin is open source under the [MIT licence](LICENSE). `apps/desktop` is a fork of Yogurt, © Frigade, also MIT;
+its own licence and third-party notices are in `apps/desktop/LICENSE` and `apps/desktop/THIRD_PARTY_NOTICES.md`.

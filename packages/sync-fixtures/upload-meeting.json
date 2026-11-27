@@ -1,0 +1,19 @@
+{
+  "id": "7d0c2f9e-3f4b-4f0e-9a61-2c1b0a9d8e11",
+  "title": "Site walk, Docklands",
+  "titleSource": "typed",
+  "startedAt": 1764036000000,
+  "endedAt": 1764037800000,
+  "attendees": [
+    {
+      "name": "Ada Example",
+      "email": "ada@example.com"
+    }
+  ],
+  "language": "en",
+  "template": {
+    "id": "site-walk",
+    "name": "Site walk",
+    "instruction": "This was a walk around a site. Write one \"## \" section per location or area, in the order they were visited, with what was seen: hazards, damage, faults, security issues and anything that needs fixing, with where exactly. Mark urgent items with **Urgent:**. End with \"## Actions\" as \"- [ ] what, where, who\" checkboxes."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "myNotes": "- call Ada back\n- send quote",
+  "transcript": [
+    {
+      "startMs": 0,
+      "endMs": 2400,
+      "text": "Okay, starting at the north gate."
+    },
+    {
+      "startMs": 2600,
+      "endMs": 5100,
+      "text": "The lock on bay four is broken."
+    }
+  ],
+  "summary": "## Actions\n- Fix bay four lock"
+}

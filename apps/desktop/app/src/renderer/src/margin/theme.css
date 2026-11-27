@@ -1,0 +1,224 @@
+/* Margin's design system (design/README.md, design/tokens.css) over Yogurt's styles: loaded after styles.css, it maps
+   Yogurt's variables onto Margin's tokens, so Yogurt's components take Margin's look without being edited.
+   The rules: your words in ink, the AI's in ink-ai (Yogurt's --written); orange only for live audio; Manrope for
+   titles and headings; one shadow for floating things. */
+
+@font-face {
+  font-family: Manrope;
+  src: url('./fonts/Manrope.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root, :root:not(.widget) {
+  /* Margin tokens */
+  --surface: #ffffff;
+  --surface-raised: #f4f5f7;
+  --ink-ai: #6b7280;
+  --ink-muted: #5f6670;
+  --signal: #f97316;
+  --on-signal: #0f1115;
+  --signal-text: #c2410c;
+  --signal-soft: #fff1e6;
+  --positive: #15803d;
+  --critical: #b91c1c;
+  --font-display: Manrope, 'SF Pro Display', system-ui, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+  --shadow-sheet: 0 8px 24px rgba(15, 17, 21, .12);
+
+  /* Yogurt's variables, as Margin's */
+  --bg: var(--surface);
+  --float: var(--surface);
+  --card: var(--surface-raised);
+  --chrome: var(--surface-raised);
+  --ink: #0f1115;
+  --heading: #0f1115;
+  --written: var(--ink-ai);
+  --muted: var(--ink-muted);
+  --line: #e3e5e8;
+  --accent: #0f1115;
+  --primary: #0f1115;
+  --primary-ink: #ffffff;
+  --primary-hover: #2a2e36;
+  --accent-soft: color-mix(in srgb, #0f1115 8%, var(--surface));
+  --focus: var(--signal-text);
+  --selected: color-mix(in srgb, #0f1115 6%, var(--control-hover));
+  --control: #eef0f2;
+  --control-hover: #e6e8eb;
+  --control-pressed: #dde0e4;
+  --playback-bg: var(--signal-soft);
+  --status-live: var(--signal-text);
+  --pill-accent: var(--signal);
+  --pill: #0f1115;
+  --pill-ink: #ffffff;
+  --danger: var(--critical);
+  --danger-soft: #fbe9e9;
+  --danger-control-ink: var(--critical);
+  --shadow: var(--shadow-sheet);
+  --shadow-soft: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root, :root:not(.widget) {
+    --surface: #0f1115;
+    --surface-raised: #181b21;
+    --ink-ai: #9aa1ac;
+    --ink-muted: #b4bac4;
+    --signal: #fb8a3c;
+    --signal-text: #fb923c;
+    --signal-soft: #3a2213;
+    --positive: #4ade80;
+    --critical: #f87171;
+    --shadow-sheet: 0 8px 24px rgba(0, 0, 0, .5);
+
+    --ink: #f2f3f5;
+    --heading: #f2f3f5;
+    --line: #2a2e36;
+    --accent: #f2f3f5;
+    --primary: #f2f3f5;
+    --primary-ink: #0f1115;
+    --primary-hover: #d9dbe0;
+    --accent-soft: color-mix(in srgb, #f2f3f5 10%, var(--surface));
+    --selected: color-mix(in srgb, #f2f3f5 8%, var(--control-hover));
+    --control: #1f232a;
+    --control-hover: #262a32;
+    --control-pressed: #2e333c;
+    --pill: #23272f;
+    --danger-soft: #3a1c1c;
+  }
+}
+
+/* Type: Manrope for the note title and headings (title-1, title-2); the system font for everything else */
+.note-title-type { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; }
+.note-prose h1, .note-prose h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+.modal-copy h2 { font-family: var(--font-display); font-weight: 700; }
+
+/* Two inks: the AI's words are never bold, and stay ink-ai; your own lines (.mine) stay ink */
+.enhanced strong:not(.mine) { --ink-target: var(--written); font-weight: inherit; }
+.enhanced .mine { --ink-target: var(--ink); }
+
+/* Margin's wordmark: lowercase Manrope ExtraBold, the i's dot an orange sound bar */
+.mg-wordmark { font-family: var(--font-display); font-weight: 800; letter-spacing: -.045em; color: var(--ink); line-height: 1; display: inline-flex; align-items: baseline; }
+.mg-wordmark .mg-i { position: relative; }
+.mg-wordmark .mg-i::after {
+  content: ''; position: absolute; left: 50%; top: .02em; width: .16em; height: .25em; transform: translateX(-50%);
+  border-radius: 999px; background: var(--signal);
+}
+
+/* ── Recording: unmissable, and orange only while listening ─────────────────────────────── */
+.mg-live-line { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--signal); z-index: 200; pointer-events: none; }
+.mg-live-line[data-paused="true"] { background: var(--ink-muted); opacity: .5; }
+.mg-live-banner {
+  position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 201;
+  display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 6px 0 12px; max-width: min(560px, calc(100vw - 220px));
+  border-radius: 999px; background: var(--signal-soft); color: var(--signal-text); font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-sheet); -webkit-app-region: no-drag;
+}
+.mg-live-banner[data-paused="true"] { background: var(--surface-raised); color: var(--ink-muted); }
+.mg-live-bars { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+.mg-live-bars > span { display: block; width: 3px; height: 16px; border-radius: 999px; background: var(--signal); transition: transform 90ms linear; }
+.mg-live-banner[data-paused="true"] .mg-live-bars > span { background: var(--ink-muted); }
+.mg-live-state { white-space: nowrap; }
+.mg-live-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 600; }
+.mg-live-title:not(:disabled):hover { text-decoration: underline; }
+.mg-live-time { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.mg-live-btn { height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--signal-text) 35%, transparent); color: var(--signal-text); font-weight: 600; }
+.mg-live-banner[data-paused="true"] .mg-live-btn { border-color: var(--line); color: var(--ink); }
+.mg-live-stop { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.mg-live-btn:focus-visible, .mg-live-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* the note's own recording controls: the level and Stop in signal */
+.note-recorder-controls .text-accent { color: var(--signal) !important; }
+.note-recording-group[data-recording="true"] .note-finish-action { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
+.note-recording-group[data-recording="true"] .note-finish-action svg { color: var(--on-signal); }
+
+/* ── Live transcript under your notes (TranscriptTurn) ──────────────────────────────────── */
+.mg-live-transcript {
+  margin: 20px auto 0; width: min(100%, var(--note-width, 720px)); border-radius: 16px; background: var(--surface-raised);
+  border: 1px solid color-mix(in srgb, var(--signal) 30%, var(--line));
+}
+.mg-live-transcript > header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.mg-live-transcript[data-open="false"] > header { border-bottom: 0; }
+.mg-live-bars-small > span { height: 12px; animation: mg-bar .9s ease-in-out infinite; }
+.mg-live-bars-small > span:nth-child(1) { height: 7px; }
+.mg-live-bars-small > span:nth-child(2) { animation-delay: .15s; }
+.mg-live-bars-small > span:nth-child(3) { height: 7px; animation-delay: .3s; }
+@keyframes mg-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.4); } }
+@media (prefers-reduced-motion: reduce) { .mg-live-bars-small > span { animation: none; } .mg-caret { animation: none !important; } }
+.mg-live-heading { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--ink); flex: 1; }
+.mg-live-link { font-size: 12px; font-weight: 600; color: var(--ink-muted); padding: 2px 6px; border-radius: 6px; }
+.mg-live-link:hover { color: var(--ink); background: var(--control-hover); }
+.mg-live-body { max-height: 260px; overflow-y: auto; padding: 6px 0 10px; scroll-behavior: smooth; }
+.mg-live-empty { padding: 12px 16px; color: var(--ink-muted); font-size: 13px; }
+.mg-turn { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 6px 16px; }
+.mg-turn-who { display: block; font-size: 13px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.mg-turn-them .mg-turn-who { color: var(--ink-muted); }
+.mg-turn-time { display: block; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.mg-turn-text { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); }
+.mg-turn-live { background: var(--signal-soft); border-radius: 10px; margin: 2px 8px; padding: 6px 8px; }
+.mg-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--signal); animation: mg-blink 1s steps(2) infinite; }
+@keyframes mg-blink { 50% { opacity: 0; } }
+
+/* ── Tags ───────────────────────────────────────────────────────────────────────────────── */
+.mg-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mg-tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; color: var(--ink); background: var(--surface); }
+.mg-tag button { color: var(--ink-muted); font-size: 13px; line-height: 1; padding: 0 2px; }
+.mg-tag button:hover { color: var(--ink); }
+.mg-tag-new { color: var(--ink-muted); border-style: dashed; }
+.mg-tag-new:hover { color: var(--ink); border-color: var(--ink-muted); }
+.mg-tag-add-wrap { position: relative; display: inline-flex; }
+.mg-tag-input { height: 24px; width: 120px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--ink); background: var(--surface); font-size: 12px; color: var(--ink); outline: none; }
+.mg-tag-suggest { position: absolute; top: 28px; left: 0; z-index: 30; display: flex; flex-direction: column; min-width: 140px; padding: 4px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--float); box-shadow: var(--shadow-sheet); }
+.mg-tag-suggest button { text-align: left; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.mg-tag-suggest button:hover { background: var(--control-hover); }
+
+/* hybrid meetings: the voices in the room */
+.mg-voices { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mg-voices-heading { font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-right: 2px; }
+.mg-voice-wrap { position: relative; display: inline-flex; }
+.mg-voice { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; color: var(--ink); background: var(--surface); }
+.mg-voice:hover { border-color: var(--ink-muted); }
+.mg-voice-me { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.mg-voice-unknown { color: var(--ink-muted); border-style: dashed; }
+.mg-voice-share { font-size: 11px; font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums; }
+.mg-voice-pop { position: absolute; top: 30px; left: 0; z-index: 30; display: flex; flex-direction: column; gap: 6px; min-width: 200px; padding: 8px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--float); box-shadow: var(--shadow-sheet); }
+.mg-voice-pop .mg-tag-input { width: 100%; }
+.mg-voice-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.mg-voice-actions button { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.mg-voice-actions button:hover:not(:disabled) { background: var(--control-hover); }
+.mg-voice-actions button:disabled { color: var(--ink-muted); }
+
+.mg-tags-nav { margin-top: 14px; display: flex; flex-direction: column; }
+.mg-tags-nav-heading { padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.mg-tags-nav-item { display: flex; align-items: center; gap: 6px; }
+.mg-tags-hash { color: var(--ink-muted); font-weight: 600; width: 14px; text-align: center; }
+.mg-tags-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.mg-tags-count { font-size: 11px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+.mg-tag-page { padding-top: 96px; margin: 0 auto; }
+.mg-tag-page-title { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 40px; letter-spacing: -.03em; color: var(--ink); }
+.mg-tag-page-meta { margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+.mg-tag-page-list { margin-top: 24px; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.mg-tag-page-row { display: flex; align-items: baseline; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+.mg-tag-page-row:hover { background: var(--row-hover); }
+.mg-tag-page-row-title { flex: 1; font-size: 15px; font-weight: 600; color: var(--ink); }
+.mg-tag-page-row-date { font-size: 13px; color: var(--ink-muted); }
+
+/* ── Branding ───────────────────────────────────────────────────────────────────────────── */
+/* the record button (design system): signal fill, on-signal text, the only orange when nothing is live */
+.recording-main.primary, .recording-chevron.primary, [data-testid="empty-start-recording"] {
+  background: var(--signal) !important; color: var(--on-signal) !important; border-color: var(--signal) !important;
+}
+.recording-main.primary:hover, .recording-chevron.primary:hover { filter: brightness(1.05); }
+.recording-chevron.primary { border-left: 1px solid color-mix(in srgb, var(--on-signal) 20%, transparent) !important; }
+/* page titles in Manrope (title-1) */
+.native-library > h1, .folder-page h1, .chat-page h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; }
+.workspace-heading, [data-testid="workspace-heading"] { font-family: var(--font-display); font-weight: 700; }
+/* back to the recording, from any page: live, so orange */
+.workspace-recording-link { background: var(--signal-soft) !important; color: var(--signal-text) !important; border-radius: 999px; }
+.workspace-recording-link .recording-return-time { font-family: var(--font-mono); }
+.mg-sidebar-brand { padding: 2px 10px 12px; }
