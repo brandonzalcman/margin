@@ -33,7 +33,7 @@ They come from made-up meetings in a throwaway profile, never from a real one. A
 `apps/desktop/app`:
 
 ```bash
-TZ=Australia/Melbourne MARGIN_README_SHOTS=../../../docs/assets npx playwright test e2e/zz-readme-screenshots.spec.ts
+TZ=Australia/Melbourne MARGIN_README_SHOTS=../../../docs/assets npx playwright test e2e/marginReadmeScreenshots.spec.ts
 ```
 
 By contributing, you agree that your work is released under the [MIT licence](LICENSE).
